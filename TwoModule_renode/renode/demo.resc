@@ -1,0 +1,31 @@
+
+using sysbus
+
+mach create "TwoPeripheralDemo"
+
+machine LoadPlatformDescription @platforms/cpus/zynq-7000.repl
+
+machine LoadPlatformDescription @two_peripheral.repl
+
+# Attach Verilator models
+
+smarttimer SimulationFilePathLinux @../smarttimer/build/libVtop.so
+
+counter SimulationFilePathLinux @../counter/build/libVtop.so
+
+
+
+$elf=@timer_test.elf
+sysbus LoadELF $elf
+
+cpu PC 0x0
+
+echo ""
+echo "=== Two Peripheral Demo ==="
+echo ""
+echo "SmartTimer : 0x70000000"
+echo "UART       : 0x70001000"
+echo "Counter    : 0x70002000"
+echo ""
+
+start

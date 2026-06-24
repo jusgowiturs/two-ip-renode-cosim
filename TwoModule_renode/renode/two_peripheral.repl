@@ -1,0 +1,12 @@
+
+
+// UART for console
+uart2: UART.PL011 @ sysbus 0x70001000
+
+// Smart Timer
+smarttimer: CoSimulated.CoSimulatedPeripheral @ sysbus <0x70000000, +0x1000>
+    frequency: 10000
+
+//  Counter
+counter: CoSimulated.CoSimulatedPeripheral @ sysbus <0x70002000, +0x1000>
+    frequency: 10000

@@ -1,0 +1,1 @@
+/usr/bin/cmake;-E;env;VERILATOR_ROOT=/usr/local/share/verilator;/usr/local/share/verilator/bin/verilator_bin;--compiler;gcc;--prefix;Vcounter_axi;--Mdir;/home/jusgowiturs/week07_renode/TwoModule_renode/counter/build/CMakeFiles/Vtop.dir/Vcounter_axi.dir;--make;json;--top;counter_axi;--cc;rtl/counter_axi.sv;rtl/counter.sv
